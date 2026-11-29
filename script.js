@@ -98,6 +98,12 @@
     document.querySelector(".language-current").textContent = language === "zh" ? "中文" : "EN";
     document.querySelector(".language-other").textContent = language === "zh" ? "EN" : "中文";
     publicationsExpanded = false;
+    for (const section of copy.detailSections || []) {
+      document.getElementById(section.id).innerHTML = `
+        <div class="section-heading"><span class="section-number">↗</span><h2>${section.title}</h2></div>
+        <div class="detail-grid">${section.items.map(([title, body, meta]) => `
+          <article class="detail-item"><h3>${title}</h3><p>${body}</p>${meta ? `<p class="detail-meta">${meta}</p>` : ''}</article>`).join('')}</div>`;
+    }
     renderResearch(copy.research);
     renderEducation(copy.education);
     renderNews(copy.news);

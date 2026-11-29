@@ -45,7 +45,25 @@ const sections=[
 ['本科生与研究生课程','本科：单片机原理及应用（CBL）、单片机实验、人工智能导论（含双语）、通信原理。研究生：动力电池智能管理技术、人工智能技术前沿。','2025–2026年累计327学时；年均指导本科毕业设计约6人、硕士研究生约3人'],
 ['教学研究','2026年中国仿真学会高等教育教学成果一等奖（3/6）；2024年新入职教师“精彩一课”一等奖。教改论文《面向生成式人工智能的单片机课程教学设计与探讨》获《教育教学论坛》录用。',''],
 ['学生创新与竞赛','2026年全球校园人工智能算法精英大赛全国三等奖、安徽省计量及仪器类毕业设计大赛二等奖；2025年计算机设计大赛安徽省二等奖2项、“西门子杯”华东三赛区三等奖。指导本科生以第一作者发表EI会议论文3篇。','第一指导教师：国家级大创项目1项，省级大创项目2项（结项1项、在研1项）']]]];
+zh.detailSections=sections.map(([id,title,,items])=>({id,title,items}));
+en.detailSections=[
+{id:'projects',title:'Research Projects',items:[
+['Cyber–Physical Integration for Multi-Objective Energy Management of Connected Fuel Cell–Battery Hybrid Vehicles','National Natural Science Foundation of China, Young Scientists Fund (Category C) · Principal Investigator','Grant No. 62503001 · Jan 2026–Dec 2028'],
+['Real-Time Energy Management Optimization for Fuel Cell–Battery Hybrid Vehicles under Dynamic Safety Constraints','Anhui Provincial Natural Science Foundation, Young Scientists Fund (Category C) · Principal Investigator','Grant No. 2508085QF244 · Sep 2025–Aug 2027'],
+['Contributions to Government-Funded Research','Participated in an NSFC General Program project on lifetime prediction and energy management of fuel cell–battery hybrid systems (62373340), and a National Key R&D Program task on model-driven integration across design, manufacturing and service (2020YFB1712402). Other projects address bidirectional guidance of EV charging and discharging through virtual power plants (2208085UD12), and the development of 5G-enabled intelligent battery management systems (GXXT-2019-002).','']
+]},
+{id:'engineering',title:'Engineering Practice & Intellectual Property',items:[
+['51 kW-Class Fuel Cell Controller','Developed a controller hardware platform integrating energy management modules, with support for multiple communication protocols, hardware-in-the-loop testing interfaces and real-time control, enabling algorithm deployment and experimental validation.',''],
+['Industry Collaboration & Technical Services','Contributed to lithium-ion battery modeling for rail-transit UPS systems and core BMS algorithms with Shanghai Electric; fuel cell management systems with Anhui Li’anji Technology; and fault diagnosis and early safety warning for electrical energy storage with State Grid’s Lu’an branch in Anhui.',''],
+['Selected Granted Invention Patents','Energy management for fuel cell hybrid vehicles using a type-II fuzzy decision framework (CN121849112B; first inventor); capacity sizing method and system for hybrid power sources in battery electric vehicles (CN112434374B).','Portfolio: 16 patents and applications, including 5 granted invention patents, 8 published invention patent applications, and 3 granted utility model patents.']
+]},
+{id:'teaching',title:'Teaching & Student Mentoring',items:[
+['Undergraduate & Graduate Courses','Undergraduate: Microcontroller Principles and Applications (CBL), Microcontroller Laboratory, Introduction to Artificial Intelligence (including a bilingual offering), and Communication Principles. Graduate: Intelligent Battery Management Technology and Frontiers of Artificial Intelligence.','327 teaching hours in 2025–2026; approximately 6 undergraduate thesis students and 3 master’s students supervised annually.'],
+['Teaching Research & Recognition','First Prize, Higher Education Teaching Achievement Award of the China Simulation Federation (2026; third of six contributors); First Prize in Anhui University’s teaching demonstration for newly appointed faculty (2024). The teaching research paper “Teaching Design and Exploration for a Microcontroller Course in the Era of Generative AI” has been accepted by Education and Teaching Forum.',''],
+['Student Innovation & Competitions','Students received a national Third Prize in the Global Campus Artificial Intelligence Algorithm Elite Competition and an Anhui provincial Second Prize in the Metrology and Instrumentation Graduation Design Competition in 2026. In 2025, students won two Anhui provincial Second Prizes in the Chinese Collegiate Computing Competition and a Third Prize in the East China Region III preliminary round of the Siemens Cup competition. Supervised undergraduates have published three EI-indexed conference papers as first authors.','Lead supervisor for 1 national-level and 2 provincial-level undergraduate innovation and entrepreneurship training projects; the provincial projects include 1 completed and 1 ongoing project.']
+]}
+];
 const anchor=document.querySelector('#contact');
-for(const [id,title,enTitle,items] of sections){const s=document.createElement('section');s.id=id;s.className='content-section section-shell';s.innerHTML=`<div class="section-heading"><span class="section-number">↗</span><h2>${title} <small style="font-size:12px;color:#89949c;font-weight:400">${enTitle}</small></h2></div><div class="detail-grid">${items.map(([t,p,m])=>`<article class="detail-item"><h3>${t}</h3><p>${p}</p>${m?`<p class="detail-meta">${m}</p>`:''}</article>`).join('')}</div>`;anchor.before(s);}
+for(const {id} of zh.detailSections){const s=document.createElement('section');s.id=id;s.className='content-section section-shell';anchor.before(s);}
 const metrics=document.querySelectorAll('.metric-grid strong');metrics[0].textContent='10';metrics[1].textContent='3,251';metrics[2].textContent='5';
 })();
