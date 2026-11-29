@@ -63,6 +63,41 @@ en.detailSections=[
 ['Student Innovation & Competitions','Students received a national Third Prize in the Global Campus Artificial Intelligence Algorithm Elite Competition and an Anhui provincial Second Prize in the Metrology and Instrumentation Graduation Design Competition in 2026. In 2025, students won two Anhui provincial Second Prizes in the Chinese Collegiate Computing Competition and a Third Prize in the East China Region III preliminary round of the Siemens Cup competition. Supervised undergraduates have published three EI-indexed conference papers as first authors.','Lead supervisor for 1 national-level and 2 provincial-level undergraduate innovation and entrepreneurship training projects; the provincial projects include 1 completed and 1 ongoing project.']
 ]}
 ];
+// Keep English aligned with the current Chinese profile, rather than the older bio.
+Object.assign(en, {
+  heroIntro: 'I joined the <strong>School of Electrical Engineering and Automation, Anhui University</strong> in July 2024. My research addresses new-energy vehicles and advanced energy storage systems, focusing on intelligent energy management, state estimation and lifetime prediction, and capacity sizing and multi-objective optimization.',
+  aboutParagraph1: 'I received my bachelor’s degree from Beijing Jiaotong University and my Ph.D. in Control Science and Engineering from the University of Science and Technology of China, supervised by Prof. Zonghai Chen. My research starts with physics-based modeling and state perception, connecting intelligent decision-making, optimal control and hardware validation, with a focus on efficiency, safety and lifetime in fuel cell–battery hybrid vehicles and battery energy storage systems.',
+  aboutParagraph2: 'I lead projects funded by the National Natural Science Foundation of China Young Scientists Fund (Category C) and the Anhui Provincial Natural Science Foundation Young Scientists Fund (Category C). I also participate in government-funded research, including the National Key R&D Program, and university–industry technical collaborations. As of November 2026, my Google Scholar profile records 3,251 citations and an h-index of 21; my patent portfolio includes five granted invention patents and three granted utility model patents.',
+  status: 'Open to academic exchange, student supervision and research collaboration',
+  researchLead: 'Research themes: how to configure systems, perceive their states, and make energy management decisions.',
+  contactHeading: 'I welcome academic exchange and collaboration in intelligent energy management, battery health management and optimal control.',
+  footerNote: 'Anhui University · School of Electrical Engineering and Automation · Updated November 2026',
+  research: [
+    {number:'01',title:'Intelligent Energy Management for Fuel Cell–Battery Hybrid Vehicles',description:'Adaptive fuzzy control, predictive control and reinforcement learning for complex driving conditions and connected environments, balancing hydrogen consumption, efficiency, safety and system lifetime. Representative work appears in IEEE TTE, Applied Energy, ECM and IJHE.'},
+    {number:'02',title:'State Estimation & Lifetime Prediction',description:'Integrating fractional-order physics-based models, transfer learning and time-series learning for battery state-of-charge, core-temperature and state-of-health estimation, as well as fuel-cell degradation behavior and long-term voltage prediction.'},
+    {number:'03',title:'Capacity Sizing & Topology Optimization',description:'Joint optimization of capacity sizing, topology evaluation and energy management for battery–supercapacitor and fuel-cell hybrid power systems, considering cost-effectiveness, aging and dynamic performance.'}
+  ]
+});
+en.education[0].place='School of Electrical Engineering and Automation; currently Assistant to the Department Head and Master’s Supervisor';
+en.news[0].text='First Prize, Higher Education Teaching Achievement Award of the China Simulation Federation; third of six contributors.';
+en.news.push(
+  {date:'2025',text:'Rated Excellent in both the faculty ethics assessment and the annual performance evaluation; received a commendation from the CPC Anhui University Committee.'},
+  {date:'2026',text:'Publicity Chair for ECITech; Technical Program Committee member for MLCIPR and ICPRE.'}
+);
+// Official English title and author romanization from the journal landing page:
+// https://dgjsxb.ces-transaction.com/EN/abstract/abstract10769.shtml
+// The journal lists pp. 701–713; p. 724 belongs to the following article.
+paper.description='电工技术学报，41(02): 701–713.';
+en.publications={
+  primary:zh.publications.primary.map(item=>item===paper?{
+    ...item,
+    venue:'Trans. China Electrotech. Soc.',
+    title:'Prediction of Degradation Behavior in Proton Exchange Membrane Fuel Cells Based on Bi-Long Short-Term Memory and Attention Mechanism',
+    authors:'D. Yang, H. Lü, M. Li*, J. Tian, Y. Liao',
+    description:'Transactions of China Electrotechnical Society, 41(2): 701–713. (In Chinese)'
+  }:item),
+  collaborative:zh.publications.collaborative
+};
 const anchor=document.querySelector('#contact');
 for(const {id} of zh.detailSections){const s=document.createElement('section');s.id=id;s.className='content-section section-shell';anchor.before(s);}
 const metrics=document.querySelectorAll('.metric-grid strong');metrics[0].textContent='10';metrics[1].textContent='3,251';metrics[2].textContent='5';
